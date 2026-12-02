@@ -46,35 +46,85 @@ document.addEventListener('DOMContentLoaded', () => {
   -------------------------------------------------------------------------- */
   const sidebar = document.getElementById('sidebar');
   const menuToggle = document.getElementById('menu-toggle');
+  const drawer = document.getElementById('navigation-drawer');
+  const drawerClose = document.getElementById('drawer-close');
   const navLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('.section-block');
+  const mobileLayout = window.matchMedia('(max-width: 820px)');
+  const appLayout = sidebar.parentElement;
 
-  if (menuToggle && sidebar) {
-    menuToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
+  menuToggle.addEventListener('click', () => {
+    if (!mobileLayout.matches || drawer.open) return;
+
+    drawer.append(sidebar);
+    drawer.showModal();
+    drawerClose.focus();
+    menuToggle.setAttribute('aria-expanded', 'true');
+  });
+
+  function closeDrawer(destination) {
+    if (!drawer.open) return;
+
+    drawer.close();
+    appLayout.prepend(sidebar);
+    menuToggle.setAttribute('aria-expanded', 'false');
+
+    if (destination) {
+      destination.setAttribute('tabindex', '-1');
+      destination.focus({ preventScroll: true });
+    } else if (mobileLayout.matches) {
+      menuToggle.focus();
+    } else {
+      sidebar.querySelector('.nav-link.active')?.focus();
+    }
+  }
+
+  drawerClose.addEventListener('click', () => closeDrawer());
+
+  drawer.addEventListener('cancel', event => {
+    event.preventDefault();
+    closeDrawer();
+  });
+
+  drawer.addEventListener('click', event => {
+    if (event.target === drawer) closeDrawer();
+  });
+
+  mobileLayout.addEventListener('change', event => {
+    if (!event.matches) closeDrawer();
+  });
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', event => {
+      if (!drawer.open || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+      closeDrawer(document.getElementById(link.dataset.section));
+    });
+  });
+
+  function updateActiveSection() {
+    let currentSectionId = 'inicio';
+
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= 180) {
+        currentSectionId = section.id;
+      }
+    });
+
+    navLinks.forEach(link => {
+      const isCurrent = link.dataset.section === currentSectionId;
+      link.classList.toggle('active', isCurrent);
+
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
     });
   }
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 820 && sidebar) {
-        sidebar.classList.remove('open');
-      }
-    });
-  });
-
-  const sections = document.querySelectorAll('.section-block');
-  window.addEventListener('scroll', () => {
-    let currentSectionId = 'inicio';
-    const scrollPos = window.scrollY + 180;
-    sections.forEach(sec => {
-      if (scrollPos >= sec.offsetTop) {
-        currentSectionId = sec.id;
-      }
-    });
-    navLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('data-section') === currentSectionId);
-    });
-  });
+  updateActiveSection();
+  window.addEventListener('scroll', updateActiveSection, { passive: true });
 
   /* --------------------------------------------------------------------------
      3. PROGRESSO SALVO EM LOCALSTORAGE

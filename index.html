@@ -23,7 +23,7 @@
       <button id="theme-toggle-mobile" class="icon-btn" aria-label="Alternar tema" title="Alternar Dark/Light Mode">
         <span class="theme-icon">☀️</span>
       </button>
-      <button id="menu-toggle" class="icon-btn" aria-label="Abrir menu">
+      <button id="menu-toggle" class="icon-btn" type="button" aria-label="Abrir navegação" aria-haspopup="dialog" aria-controls="navigation-drawer" aria-expanded="false">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -32,10 +32,13 @@
       </button>
     </div>
   </header>
-
+  <dialog id="navigation-drawer" aria-label="Menu da oficina"></dialog>
   <div class="app-layout">
     <!-- Sidebar Navigation -->
     <aside class="sidebar" id="sidebar">
+      <button id="drawer-close" type="button" class="btn btn-outline" autofocus>
+        Fechar menu
+      </button>
       <div class="sidebar-header">
         <div class="logo-box">
           <svg width="34" height="34" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -134,11 +137,11 @@
            SEÇÃO 1: VISÃO GERAL & METODOLOGIA ("Início")
       ========================================================== -->
       <section id="inicio" class="section-block">
-        <div class="hero-card">
-          <div class="hero-badges">
-            <span class="badge badge-primary">⏱️ 100 minutos / 2 Encontros</span>
-            <span class="badge badge-teal">🎓 Público-Alvo: Iniciantes</span>
-            <span class="badge badge-amber">🛠️ Projeto de Extensão Universitária</span>
+        <div class="hero-meta">
+          <div class="hero-title">
+            <span class="hero-subtitle">⏱️ 100 minutos / 2 Encontros</span>
+            <span class="hero-subtitle">🎓 Público-Alvo: Iniciantes</span>
+            <span class="hero-subtitle">🛠️ Projeto de Extensão Universitária</span>
           </div>
           <h2 class="hero-title">Robótica com Arduino — Do Liga/Desliga ao Controle de Motor</h2>
           <p class="hero-subtitle">
@@ -614,21 +617,22 @@
               <div class="lesson-card">
                 <h4>1. Estrutura Básica de todo Código Arduino</h4>
                 <p>Todo programa (<em>sketch</em>) em C++ para Arduino é dividido em duas funções principais obrigatórias:</p>
-                <pre class="code-preview"><code>void setup() {
-  // Roda UMA ÚNICA VEZ quando o Arduino liga ou reseta.
-  // Usado para configurar os pinos:
-  pinMode(13, OUTPUT);       // Define pino como SAÍDA
-  pinMode(2, INPUT_PULLUP);  // Define pino como ENTRADA
-}
+                  <pre class="code-preview"><code>void setup() {
+                    // Roda UMA ÚNICA VEZ quando o Arduino liga ou reseta.
+                    // Usado para configurar os pinos:
+                    pinMode(13, OUTPUT);       // Define pino como SAÍDA
+                    pinMode(2, INPUT_PULLUP);  // Define pino como ENTRADA
+                  }
 
-void loop() {
-  // Roda INFINITAMENTE em ciclo contínuo após o setup().
-  // Aqui vai a lógica principal (ler botão, acender LED):
-  digitalWrite(13, HIGH);    // Liga (5V)
-  delay(500);                // Espera 500 milissegundos
-  digitalWrite(13, LOW);     // Desliga (0V)
-  delay(500);
-}</code></pre>
+                  void loop() {
+                    // Roda INFINITAMENTE em ciclo contínuo após o setup().
+                    // Aqui vai a lógica principal (ler botão, acender LED):
+                    digitalWrite(13, HIGH);    // Liga (5V)
+                    delay(500);                // Espera 500 milissegundos
+                    digitalWrite(13, LOW);     // Desliga (0V)
+                    delay(500);
+                  }</code> 
+                </pre>
               </div>
 
               <div class="lesson-card">
@@ -668,9 +672,10 @@ void loop() {
               <div class="lesson-card">
                 <h4>3. A Ponte Mágica: Função <code>map()</code></h4>
                 <p>Como a entrada analógica lê de <strong>0 a 1023</strong> e a saída PWM aceita apenas de <strong>0 a 255</strong>, usamos a função matemática <code>map()</code> para converter proporcionalmente as escalas:</p>
-                <pre class="code-preview"><code>int leitura = analogRead(A0);             // Lê de 0 a 1023
-int pwm = map(leitura, 0, 1023, 0, 255);  // Converte p/ 0 a 255
-analogWrite(9, pwm);                      // Controla brilho/motor</code></pre>
+                  <pre class="code-preview"><code>int leitura = analogRead(A0);             // Lê de 0 a 1023
+                    int pwm = map(leitura, 0, 1023, 0, 255);  // Converte p/ 0 a 255
+                    analogWrite(9, pwm);                      // Controla brilho/motor</code>
+                  </pre>
                 <div class="mini-callout">
                   <strong>Resumo Aula 2:</strong> Combinando <code>analogRead(A0)</code> + <code>map()</code> + <code>analogWrite()</code>, construímos o Dimmer de LED (Ficha 3) e o Controle de Velocidade de Motor DC com Transistor (Ficha 4).
                 </div>
@@ -698,10 +703,10 @@ analogWrite(9, pwm);                      // Controla brilho/motor</code></pre>
 
           <div class="sim-controls-row">
             <label for="pot-slider" class="slider-label">
-              <span>🎛️ Girar Potenciômetro em <code>A0</code> (<code>analogRead</code>):</span>
-              <strong id="sim-adc-badge" class="mono-val">512 / 1023</strong>
+              <span>🕹️ Girar Potenciômetro em <code>A0</code> (<code>analogRead</code>):</span>
+              <strong id="sim-adc-badge" class="mono-val">0 / 1023</strong>
             </label>
-            <input type="range" id="pot-slider" min="0" max="1023" value="512" class="pot-range">
+            <input type="range" id="pot-slider" min="0" max="1023" value="0" class="pot-range">
           </div>
 
           <!-- Métricas calculadas em tempo real -->
@@ -901,50 +906,54 @@ analogWrite(9, pwm);                      // Controla brilho/motor</code></pre>
               </ol>
 
               <div class="challenge-card">
-                <h5>🚀 Desafio Extra (Ficha 1)</h5>
+                <h5>🚀 Desafio Extra </h5>
                 <p>Modifique o código da Ficha A0 para fazer o LED <strong>piscar continuamente a cada 500 milissegundos</strong> (0,5 segundo aceso e 0,5 segundo apagado) usando <code>digitalWrite(A0, HIGH)</code>, <code>delay(500)</code> e <code>digitalWrite(A0, LOW)</code>. Na variante de 2 LEDs, crie um sinalizador ferroviário onde quando o pino 13 liga, o 12 desliga!</p>
               </div>
             </div>
 
             <div class="act-box">
               <div class="code-box-header">
-                <span>💻 Código C++ (Ficha 1: Pino A0 + Variante Sinalizador)</span>
+                <span>💻 Código C++ </span>
                 <button class="btn-copy" data-copy-target="code-act1">📋 Copiar Código</button>
               </div>
-              <pre class="code-block" id="code-act1"><code>// ==========================================
-// ATIVIDADE 1: Acender LED com Porta A0
-// (Inclui Desafio de Piscar 500ms)
-// ==========================================
+              <pre class="code-block" id="code-act1">
+                <code>
+                  // ==========================================
+                  // ATIVIDADE 1: Acender LED com Porta A0
+                  // (Inclui Desafio de Piscar 500ms)
+                  // ==========================================
 
-void setup() {
-  // Os pinos A0 a A5 também funcionam como saídas digitais!
-  pinMode(A0, OUTPUT);
-}
+                  void setup() {
+                    // Os pinos A0 a A5 também funcionam como saídas digitais!
+                    pinMode(A0, OUTPUT);
+                  }
 
-void loop() {
-  digitalWrite(A0, HIGH); // Liga o LED (5V)
-  delay(500);             // Desafio Extra: aguarda 500ms
-  digitalWrite(A0, LOW);  // Desliga o LED (0V)
-  delay(500);             // Aguarda 500ms
-}
+                  void loop() {
+                    digitalWrite(A0, HIGH); // Liga o LED (5V)
+                    delay(500);             // Desafio Extra: aguarda 500ms
+                    digitalWrite(A0, LOW);  // Desliga o LED (0V)
+                    delay(500);             // Aguarda 500ms
+                  }
 
-/* ------------------------------------------
-   VARIANTE MANUAL DE BANCADA:
-   Sinalizador de Trânsito (2 LEDs: Pinos 12 e 13)
-   ------------------------------------------
-void setup() {
-  pinMode(12, OUTPUT);
-  pinMode(13, OUTPUT);
-}
-void loop() {
-  digitalWrite(13, HIGH);
-  digitalWrite(12, LOW);
-  delay(500);
-  digitalWrite(13, LOW);
-  digitalWrite(12, HIGH);
-  delay(500);
-}
-*/</code></pre>
+                  /* ------------------------------------------
+                    VARIANTE MANUAL DE BANCADA:
+                    Sinalizador de Trânsito (2 LEDs: Pinos 12 e 13)
+                    ------------------------------------------
+                  void setup() {
+                    pinMode(12, OUTPUT);
+                    pinMode(13, OUTPUT);
+                  }
+                  void loop() {
+                    digitalWrite(13, HIGH);
+                    digitalWrite(12, LOW);
+                    delay(500);
+                    digitalWrite(13, LOW);
+                    digitalWrite(12, HIGH);
+                    delay(500);
+                  }
+                    */
+                </code>
+              </pre>
             </div>
           </div>
 
@@ -1064,47 +1073,51 @@ void loop() {
                 <span>💻 Código C++ (Ficha 2: INPUT_PULLUP + Nota Pull-Down)</span>
                 <button class="btn-copy" data-copy-target="code-act2">📋 Copiar Código</button>
               </div>
-              <pre class="code-block" id="code-act2"><code>// ==========================================
-// ATIVIDADE 2: Interruptor Digital (Botão + LED)
-// Abordagem Principal: INPUT_PULLUP (Lógica == LOW)
-// ==========================================
+              <pre class="code-block" id="code-act2">
+                <code>
+                  // ==========================================
+                  // ATIVIDADE 2: Interruptor Digital (Botão + LED)
+                  // Abordagem Principal: INPUT_PULLUP (Lógica == LOW)
+                  // ==========================================
 
-const int pinoBotao = 2;
-const int pinoLED   = 8;
+                  const int pinoBotao = 2;
+                  const int pinoLED   = 8;
 
-void setup() {
-  pinMode(pinoBotao, INPUT_PULLUP); // Ativa resistor pull-up interno
-  pinMode(pinoLED, OUTPUT);
-}
+                  void setup() {
+                    pinMode(pinoBotao, INPUT_PULLUP); // Ativa resistor pull-up interno
+                    pinMode(pinoLED, OUTPUT);
+                  }
 
-void loop() {
-  int estado = digitalRead(pinoBotao);
+                  void loop() {
+                    int estado = digitalRead(pinoBotao);
 
-  // Com INPUT_PULLUP, botão pressionado conecta ao GND (LOW)
-  if (estado == LOW) {
-    digitalWrite(pinoLED, HIGH); // Acende o LED
-    // delay(3000);              // <-- Descomente para o DESAFIO EXTRA (3s)
-  } else {
-    digitalWrite(pinoLED, LOW);  // Apaga o LED
-  }
-}
+                    // Com INPUT_PULLUP, botão pressionado conecta ao GND (LOW)
+                    if (estado == LOW) {
+                      digitalWrite(pinoLED, HIGH); // Acende o LED
+                      // delay(3000);              // <-- Descomente para o DESAFIO EXTRA (3s)
+                    } else {
+                      digitalWrite(pinoLED, LOW);  // Apaga o LED
+                    }
+                  }
 
-/* ---------------------------------------------------
-   NOTA COMPARATIVA: Esquema Pull-Down Externo (10 kΩ)
-   (Botão no 5V, Resistor 10kΩ no Pino 2 p/ GND, LED no 13)
-   ---------------------------------------------------
-void setup() {
-  pinMode(2, INPUT);
-  pinMode(13, OUTPUT);
-}
-void loop() {
-  if (digitalRead(2) == HIGH) {
-    digitalWrite(13, HIGH);
-  } else {
-    digitalWrite(13, LOW);
-  }
-}
-*/</code></pre>
+                  /* ---------------------------------------------------
+                    NOTA COMPARATIVA: Esquema Pull-Down Externo (10 kΩ)
+                    (Botão no 5V, Resistor 10kΩ no Pino 2 p/ GND, LED no 13)
+                    ---------------------------------------------------
+                  void setup() {
+                    pinMode(2, INPUT);
+                    pinMode(13, OUTPUT);
+                  }
+                  void loop() {
+                    if (digitalRead(2) == HIGH) {
+                      digitalWrite(13, HIGH);
+                    } else {
+                      digitalWrite(13, LOW);
+                    }
+                  }
+                  */
+                </code>
+              </pre>
             </div>
           </div>
 

@@ -37,6 +37,7 @@
   --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --sidebar-width: 285px;
+  --drawer-width: 280px;
 }
 
 [data-theme="light"] {
@@ -89,7 +90,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -116,27 +117,30 @@ a {
 }
 
 /* ==========================================================================
-   LAYOUT PRINCIPAL & SIDEBAR FIXA
+   LAYOUT PRINCIPAL & NAVEGAÇÃO
    ========================================================================== */
 .app-layout {
   display: flex;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .sidebar {
-  width: var(--sidebar-width);
   background-color: var(--bg-card);
-  border-right: 1px solid var(--border-subtle);
-  position: fixed;
-  top: 0;
-  left: 0;
-  bottom: 0;
+  border-inline-end: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   padding: 1.25rem 1rem;
-  z-index: 100;
   overflow-y: auto;
-  transition: transform 0.3s ease, background-color 0.25s ease;
+}
+
+.app-layout > .sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: 0 0 var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
 }
 
 .sidebar-header {
@@ -371,22 +375,23 @@ a {
   cursor: pointer;
 }
 
-/* Main Content */
 .main-content {
-  margin-left: var(--sidebar-width);
-  flex: 1;
-  max-width: 1240px;
-  padding: 2rem 2.5rem 4rem;
+  flex: 1 1 0;
+  min-inline-size: 0;
+  max-inline-size: 86rem;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 4vw, 3.5rem)
+           clamp(1rem, 2.5vw, 2.5rem)
+           4rem;
 }
 
 .section-block {
-  padding-top: 1rem;
-  margin-bottom: 4rem;
+  margin-bottom: clamp(2.75rem, 6vw, 5rem);
   scroll-margin-top: 1.5rem;
 }
 
 .subsection {
-  margin-top: 2.5rem;
+  margin-top: clamp(1.75rem, 4vw, 3.25rem);
 }
 
 .section-heading {
@@ -425,19 +430,18 @@ a {
 /* ==========================================================================
    HERO & BOTÕES
    ========================================================================== */
+
+
 .hero-card {
-  background: linear-gradient(135deg, var(--bg-card) 0%, rgba(25, 61, 208, 0.14) 55%, rgba(0, 151, 157, 0.14) 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: 18px;
-  padding: 2.25rem;
-  box-shadow: var(--shadow-card);
-  position: relative;
-  overflow: hidden;
+  padding-block: clamp(1.25rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem);
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .hero-badges {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.6rem;
   margin-bottom: 1.15rem;
 }
@@ -477,23 +481,53 @@ a {
   border: 1px solid rgba(239, 68, 68, 0.45);
 }
 
+.hero-meta {
+  margin-bottom: 1rem;
+  color: var(--hardware-teal-text);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
 .hero-title {
-  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  max-width: 22ch;
+  margin-inline: auto;
+  text-wrap: balance;
+  margin-bottom: 0.85rem;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-  margin-bottom: 0.75rem;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
 
 .hero-subtitle {
-  font-size: 1.12rem;
+  max-width: 58ch;
+  margin-inline: auto;
+  margin-bottom: 1.5rem;
   color: var(--text-secondary);
-  max-width: 780px;
-  margin-bottom: 1.65rem;
+  font-size: 1.05rem;
+}
+
+.hero-cta-group .btn-primary,
+.hero-cta-group .btn-primary:hover {
+  background: var(--text-main);
+  color: var(--bg-main);
+}
+
+.hero-cta-group .btn-secondary,
+.hero-cta-group .btn-outline {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--border-focus);
+}
+
+.hero-cta-group .btn:focus-visible {
+  outline: 2px solid var(--hardware-teal-text);
+  outline-offset: 3px;
 }
 
 .hero-cta-group {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.85rem;
 }
@@ -612,7 +646,7 @@ a {
 
 .fundamentals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 1.25rem;
 }
 
@@ -909,7 +943,7 @@ a {
 
 .safety-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
   gap: 1rem;
 }
 
@@ -1682,8 +1716,74 @@ a {
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE (TABLET & MOBILE NA BANCADA)
+   NAVEGAÇÃO MODAL
    ========================================================================== */
+#drawer-close {
+  display: none;
+}
+
+#navigation-drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(var(--drawer-width), calc(100% - 2.5rem));
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  border: 0;
+  border-radius: 0 1rem 1rem 0;
+  background: var(--bg-card);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+#navigation-drawer:not([open]) {
+  display: none;
+}
+
+#navigation-drawer::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+#navigation-drawer .sidebar {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  overscroll-behavior: contain;
+}
+
+#navigation-drawer #drawer-close {
+  display: inline-flex;
+  align-self: flex-start;
+  flex-shrink: 0;
+  min-height: 44px;
+  margin-bottom: 1rem;
+}
+
+.mobile-header .icon-btn,
+.sidebar .nav-link {
+  min-height: 44px;
+}
+
+.mobile-header .icon-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hardware-teal-text);
+  outline-offset: 2px;
+}
+
+html:has(#navigation-drawer[open]) {
+  overflow: hidden;
+}
+
+/* Responsividade */
 @media (max-width: 1080px) {
   .uno-explorer-card,
   .act-grid-2col,
@@ -1715,49 +1815,74 @@ a {
 @media (max-width: 820px) {
   .mobile-header {
     display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    padding-block: 0.5rem;
   }
 
-  .sidebar {
-    transform: translateX(-100%);
-    width: 280px;
-    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+  body:not(:has(#navigation-drawer)) .mobile-header {
+    z-index: 140;
   }
 
-  .sidebar.open {
-    transform: translateX(0);
+  .app-layout > .sidebar {
+    display: none;
   }
 
-  .main-content {
-    margin-left: 0;
-    padding: 1.25rem 1rem 3rem;
+  /* Compatibilidade com o menu do HTML original. */
+  body:not(:has(#navigation-drawer)) .app-layout > .sidebar.open {
+    display: flex;
+    position: fixed;
+    inset: 3.9rem auto 0 0;
+    width: min(var(--drawer-width), calc(100% - 2.5rem));
+    box-shadow: var(--shadow-card);
+    z-index: 130;
+  }
+
+  .section-block {
+    scroll-margin-top: 5.5rem;
   }
 
   .sim-metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .sim-visuals-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .sim-visuals-grid,
   .form-row-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 520px) {
   .activity-selector {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero-card {
-    padding: 1.35rem;
+  .hero-cta-group {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .hero-cta-group .btn {
+    min-height: 44px;
   }
 }
 
-/* ==========================================================================
-   ESTILO DE IMPRESSÃO (WINDOW.PRINT() DO RELATÓRIO DE EVIDÊNCIAS)
-   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Impressão do relatório */
 @media print {
   body {
     background: #FFFFFF !important;
@@ -1766,6 +1891,7 @@ a {
 
   .sidebar,
   .mobile-header,
+  #navigation-drawer,
   #inicio,
   #bancada,
   #aulas,
