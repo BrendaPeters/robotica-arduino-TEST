@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Robótica com Arduino — Do Liga/Desliga ao Controle de Motor</title>
+  <title>Robótica em Circuito // Uma oficina digital com Arduino</title>
   <meta name="description" content="Plataforma web educacional completa para oficinas práticas de Robótica com Arduino UNO. Entradas, saídas digitais e analógicas (PWM) — Do Tinkercad ao Kit Físico.">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -143,17 +143,17 @@
             <span class="hero-subtitle">🎓 Público-Alvo: Iniciantes</span>
             <span class="hero-subtitle">🛠️ Projeto de Extensão Universitária</span>
           </div>
-          <h2 class="hero-title">Robótica com Arduino — Do Liga/Desliga ao Controle de Motor</h2>
+          <h2 class="hero-title">Robótica em Circuito</h2>
           <p class="hero-subtitle">
             Entradas, saídas digitais e analógicas (PWM) com Arduino UNO — Do Tinkercad ao Kit Físico
           </p>
           <div class="hero-cta-group">
             <a href="#atividades" class="btn btn-primary">
-              <span>Ir Direto aos 4 Desafios Práticos</span>
+              <span>Ir Direto aos 4 Desafios </span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
             <a href="#aulas" class="btn btn-secondary">Testar Simulador PWM</a>
-            <a href="#professor" class="btn btn-outline">Emitir Relatório / Plano Docente</a>
+            <a href="#professor" class="btn btn-outline">Ver o Plano de Aula</a>
           </div>
         </div>
 
@@ -1234,36 +1234,40 @@
                 <span>💻 Código C++ (Ficha 3: Dimmer PWM + Monitor Serial)</span>
                 <button class="btn-copy" data-copy-target="code-act3">📋 Copiar Código</button>
               </div>
-              <pre class="code-block" id="code-act3"><code>// ==========================================
-// ATIVIDADE 3: Dimmer de LED com Potenciômetro e PWM
-// ==========================================
+              <pre class="code-block" id="code-act3">
+                <code>
+                  // ==========================================
+                  // ATIVIDADE 3: Dimmer de LED com Potenciômetro e PWM
+                  // ==========================================
 
-const int pinoPot = A0;
-const int pinoLED = 9; // Pino PWM (~9)
+                  const int pinoPot = A0;
+                  const int pinoLED = 9; // Pino PWM (~9)
 
-void setup() {
-  pinMode(pinoLED, OUTPUT);
-  Serial.begin(9600); // Desafio Extra: Inicia Monitor Serial
-}
+                  void setup() {
+                    pinMode(pinoLED, OUTPUT);
+                    Serial.begin(9600); // Desafio Extra: Inicia Monitor Serial
+                  }
 
-void loop() {
-  // 1. Lê o valor analógico do potenciômetro (0 a 1023)
-  int v = analogRead(pinoPot);
+                  void loop() {
+                    // 1. Lê o valor analógico do potenciômetro (0 a 1023)
+                    int v = analogRead(pinoPot);
 
-  // 2. Converte proporcionalmente da escala 0-1023 para 0-255
-  int brilho = map(v, 0, 1023, 0, 255);
+                    // 2. Converte proporcionalmente da escala 0-1023 para 0-255
+                    int brilho = map(v, 0, 1023, 0, 255);
 
-  // 3. Aplica o sinal PWM no LED
-  analogWrite(pinoLED, brilho);
+                    // 3. Aplica o sinal PWM no LED
+                    analogWrite(pinoLED, brilho);
 
-  // Desafio Extra: Exibe leituras no Monitor Serial
-  Serial.print("Leitura A0: ");
-  Serial.print(v);
-  Serial.print(" | PWM (0-255): ");
-  Serial.println(brilho);
+                    // Desafio Extra: Exibe leituras no Monitor Serial
+                    Serial.print("Leitura A0: ");
+                    Serial.print(v);
+                    Serial.print(" | PWM (0-255): ");
+                    Serial.println(brilho);
 
-  delay(20); // Pequena pausa para estabilidade
-}</code></pre>
+                    delay(20); // Pequena pausa para estabilidade
+                  }
+                </code>
+              </pre>
             </div>
           </div>
 
@@ -1440,40 +1444,44 @@ void loop() {
                 <span>💻 Código C++ (Ficha 4: LED + Motor DC + Desafio v &gt; 512)</span>
                 <button class="btn-copy" data-copy-target="code-act4">📋 Copiar Código</button>
               </div>
-              <pre class="code-block" id="code-act4"><code>// ==========================================
-// ATIVIDADE 4: Controle Conjunto de LED e Motor DC
-// ==========================================
+              <pre class="code-block" id="code-act4">
+                <code>
+                  // ==========================================
+                  // ATIVIDADE 4: Controle Conjunto de LED e Motor DC
+                  // ==========================================
 
-const int pinoPot   = A0;
-const int pinoLED   = 9;  // PWM do LED (~9)
-const int pinoMotor = 10; // PWM da Base do Transistor (~10)
+                  const int pinoPot   = A0;
+                  const int pinoLED   = 9;  // PWM do LED (~9)
+                  const int pinoMotor = 10; // PWM da Base do Transistor (~10)
 
-void setup() {
-  pinMode(pinoLED, OUTPUT);
-  pinMode(pinoMotor, OUTPUT);
-}
+                  void setup() {
+                    pinMode(pinoLED, OUTPUT);
+                    pinMode(pinoMotor, OUTPUT);
+                  }
 
-void loop() {
-  // Lê o potenciômetro (0 a 1023) e mapeia para PWM (0 a 255)
-  int v   = analogRead(pinoPot);
-  int pwm = map(v, 0, 1023, 0, 255);
+                  void loop() {
+                    // Lê o potenciômetro (0 a 1023) e mapeia para PWM (0 a 255)
+                    int v   = analogRead(pinoPot);
+                    int pwm = map(v, 0, 1023, 0, 255);
 
-  // Atualiza o brilho do LED continuamente
-  analogWrite(pinoLED, pwm);
+                    // Atualiza o brilho do LED continuamente
+                    analogWrite(pinoLED, pwm);
 
-  // Aciona o Motor DC proporcionalmente
-  analogWrite(pinoMotor, pwm);
+                    // Aciona o Motor DC proporcionalmente
+                    analogWrite(pinoMotor, pwm);
 
-  /* --- DESAFIO EXTRA: Acionar motor apenas quando v > 512 ---
-  if (v > 512) {
-    analogWrite(pinoMotor, pwm);
-  } else {
-    analogWrite(pinoMotor, 0);
-  }
-  ------------------------------------------------------------- */
+                    /* --- DESAFIO EXTRA: Acionar motor apenas quando v > 512 ---
+                    if (v > 512) {
+                      analogWrite(pinoMotor, pwm);
+                    } else {
+                      analogWrite(pinoMotor, 0);
+                    }
+                    ------------------------------------------------------------- */
 
-  delay(20);
-}</code></pre>
+                    delay(20);
+                  }
+                </code>
+              </pre>
             </div>
           </div>
 
