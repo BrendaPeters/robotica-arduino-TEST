@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propostas visuais | Robótica em Circuito</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: clamp(1rem, 3vw, 3rem); background: #edf0ed; color: #172323; font: 1rem/1.55 system-ui, sans-serif; }
+  header, main { max-width: 100rem; margin-inline: auto; }
+  h1, h2, p { margin: 0 0 .6rem; }
+  a { color: #035e5a; }
+  :focus-visible { outline: 3px solid #04756e; outline-offset: 3px; }
+  .comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+  article { min-width: 0; padding-top: 1rem; border-top: 2px solid #557570; display: grid; grid-template-rows: auto 1fr auto; }
+  .preview { display: grid; justify-items: center; gap: .6rem; margin: 1rem 0; }
+  iframe { display: block; width: 100%; height: 28rem; border: 1px solid #9aaca8; background: white; }
+  [data-viewport="mobile"] iframe { width: min(100%, 320px); height: 33rem; }
+  fieldset { margin: 1rem 0 0; padding: .4rem .8rem; width: fit-content; border: 1px solid #829591; }
+  label { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem; }
+  @media (max-width: 74rem) { .comparison { grid-template-columns: 1fr; max-width: 52rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Três propostas para Robótica em Circuito</h1>
+  <p>A mesma oficina em três formatos. Compare como uma dupla iniciante encontra a primeira montagem, consulta a bancada e registra o que testou.</p>
+  <a href="index.html">Abrir a oficina</a>
+</header>
+<main>
+  <fieldset>
+    <legend>Largura das prévias</legend>
+    <label><input type="radio" name="viewport" value="desktop" checked> Computador</label>
+    <label><input type="radio" name="viewport" value="mobile"> Celular</label>
+  </fieldset>
+  <div class="comparison" data-viewport="desktop">
+    <article data-direction="guia">
+      <h2>Manual de bancada</h2>
+      <div>
+        <p>Minha recomendação para acompanhar a aula. O índice fixo dá acesso aos circuitos e à pinagem, enquanto o primeiro exercício abre pelas instruções de montagem.</p>
+        <a href="https://docs.arduino.cc/">Referência: Arduino Documentation</a>
+      </div>
+      <div class="preview"><iframe title="Prévia do Guia de bancada"></iframe></div>
+    </article>
+    <article data-direction="catalogo">
+      <h2>Catálogo de projetos</h2>
+      <div>
+        <p>Os quatro circuitos viram o índice principal, com o componente que muda de uma prática para outra. Prioriza a escolha ou retomada de um exercício.</p>
+        <a href="https://learn.adafruit.com/">Referência: Adafruit Learning System</a>
+      </div>
+      <div class="preview"><iframe title="Prévia do Catálogo de projetos"></iframe></div>
+    </article>
+    <article data-direction="trilha">
+      <h2>Caderno da oficina</h2>
+      <div>
+        <p>A sequência da dupla vira a abertura: simular, revisar, montar e registrar. Prioriza a primeira visita e a passagem da simulação para o kit físico.</p>
+        <a href="https://www.raspberrypi.org/learn/">Referência: Raspberry Pi Foundation</a>
+      </div>
+      <div class="preview"><iframe title="Prévia da Trilha de aprendizagem"></iframe></div>
+    </article>
+  </div>
+</main>
+<script>
+  const workshop = 'index.html';
+  const links = [
+    ['Bancada', 'bancada'],
+    ['Aulas', 'aulas'],
+    ['Atividades', 'atividades'],
+    ['Evidências', 'professor']
+  ];
+  const steps = ['Simule no Tinkercad', 'Revise os fios e a polaridade', 'Monte no Arduino UNO', 'Registre o teste da dupla'];
+  const projects = ['LED e saída A0', 'Botão digital', 'Dimmer PWM', 'Motor DC'];
+  const outcomes = ['Acender um LED', 'Acionar pelo botão', 'Ajustar o brilho', 'Controlar um motor'];
+  const projectsList = `<ol class="projects">${projects.map((item, index) =>
+    `<li><b>${item}</b><span>${outcomes[index]}</span></li>`).join('')}</ol>`;
+  const route = `<h2>Da simulação ao registro</h2><ol class="steps">${steps.map(step => `<li>${step}</li>`).join('')}</ol>`;
+
+  const styles = `
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.45 system-ui, sans-serif; color: #172725; }
+    nav, main { padding: 1rem; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; }
+    nav a { color: inherit; padding-block: .25rem; }
+    nav strong { flex-basis: 100%; }
+    h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.05; margin: .4rem 0 .7rem; }
+    h2 { font-size: 1.05rem; margin: 1rem 0 .5rem; }
+    p { margin: 0 0 .8rem; }
+    small { font-size: .84rem; }
+    .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .75rem; }
+    .actions a { color: inherit; padding-block: .5rem; }
+    .actions .primary { background: #075f57; color: white; text-decoration: none; padding: .55rem .7rem; border-radius: .25rem; }
+    ol { margin: 0; padding-inline-start: 1.4rem; }
+    li { padding: .23rem 0; }
+    :focus-visible { outline: 3px solid #057a71; outline-offset: 3px; }
+    .guia { background: #f4f6f3; display: grid; grid-template-columns: 8rem minmax(0, 1fr); min-height: 100vh; }
+    .guia nav { align-content: start; flex-direction: column; align-items: start; background: #e3ece5; border-right: 1px solid #bdcfc1; }
+    .guia main { border-top: 4px solid #075f57; }
+    .guia h1 { max-width: 9ch; }
+    .bench-note { border-block: 1px solid #b7c8bc; padding: .65rem 0; margin: .8rem 0; }
+    .bench-note b, .projects b { display: block; }
+    .bench-note span, .projects span { font-size: .84rem; }
+    .guia .projects { display: block; margin: 0; }
+    .guia .projects li { background: none; border: 0; border-top: 1px solid #c8d6cb; padding: .35rem 0; }
+    .guia .projects span { display: none; }
+    .catalogo nav { background: #12332f; color: #fff; }
+    .catalogo main { background: #f0f5ef; }
+    .catalogo .projects { margin-bottom: .85rem; gap: 1px; background: #a7bdb1; border: 1px solid #a7bdb1; }
+    .catalogo .projects li { background: #fafcf8; border: 0; padding: .65rem; }
+    .catalogo .projects li:first-child { background: #dbece3; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; padding: 0; gap: .4rem; }
+    .projects li { background: #f0ebf7; padding: .5rem; border-inline-start: 3px solid #674c8c; }
+    .trilha { background: #fff8ea; }
+    .trilha nav { border-bottom: 1px solid #bda786; }
+    .trilha main { background: repeating-linear-gradient(transparent 0 31px, #48391513 31px 32px); }
+    .trilha .steps { display: grid; gap: .35rem; margin-bottom: .8rem; }
+    .trilha h1 { font-family: Georgia, serif; }
+    .trilha .primary { background: #813914; }
+    .trilha .steps { border-inline-start: 2px solid #a9562a; margin-inline-start: .2rem; }
+    @media (max-width: 360px) {
+      .guia { display: block; }
+      .guia nav { flex-direction: row; border-right: 0; }
+    }
+  `;
+
+  document.querySelectorAll('[data-direction]').forEach(article => {
+    const direction = article.dataset.direction;
+    const navigation = links.map(([label, id]) => `<a href="${workshop}#${id}">${label}</a>`).join('');
+    const title = '<h1>Robótica em Circuito</h1>';
+    const intro = '<p>Quatro práticas com Arduino UNO, do LED ao motor.</p>';
+    const actions = `<div class="actions">
+      <a class="primary" href="${workshop}#atividades">Abrir primeira prática</a>
+      <a href="${workshop}#simulador-pwm">Testar PWM</a>
+    </div>`;
+    const content = {
+      guia: `${title}${intro}${actions}
+        <div class="bench-note"><b>Primeira montagem</b><span>Separe um LED, um resistor de 220 Ω e a protoboard.</span></div>
+        <h2>Índice dos circuitos</h2>${projectsList}`,
+      catalogo: `${title}${intro}<h2>Escolha um circuito</h2>${projectsList}${actions}`,
+      trilha: `${title}${intro}${route}${actions}
+        <p class="bench-note"><b>Sequência dos exercícios</b><span>LED → botão → dimmer → motor</span></p>`
+    };
+
+    article.querySelector('iframe').srcdoc = `<!doctype html><html lang="pt-BR"><head>
+      <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+      <base target="_top"><style>${styles}</style></head><body class="${direction}">
+      <nav aria-label="Navegação da prévia"><strong>Robótica UNO</strong>${navigation}</nav>
+      <main><small>Arduino UNO · 2 encontros · 100 min</small>${content[direction]}</main>
+      </body></html>`;
+  });
+
+  document.querySelector('fieldset').addEventListener('change', event => {
+    document.querySelector('.comparison').dataset.viewport = event.target.value;
+  });
+</script>
+</body>
+</html>
