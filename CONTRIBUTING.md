@@ -40,7 +40,7 @@ Para manter a versão publicada no **GitHub Pages** sempre estável para uso em 
    ```
 6. **Abra o Pull Request (PR):**
    - Acesse o repositório original [lucascomercialk-arch/robotica-arduino](https://github.com/lucascomercialk-arch/robotica-arduino).
-   - Clique em **Compare & pull request** e preencha o formulário do template explicando o que foi alterado.
+   - Clique em **Compare & pull request** e descreva as alterações e os testes que você realizou.
 
 ---
 

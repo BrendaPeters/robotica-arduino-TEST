@@ -1,29 +1,28 @@
 # Robótica em Circuito
 
-Guia em português para aprender Arduino UNO R3 em casa. As atividades começam no Tinkercad Circuits e podem ser repetidas com um kit físico.
+**PAC 2 – Turma A – Engenharia de Software**
 
-## Abrir o guia
+Católica de Santa Catarina
 
-Abra `index.html` diretamente no navegador. Para servir a pasta por HTTP, execute `python -m http.server 8000` na raiz do projeto e acesse `http://localhost:8000`.
+Robótica em Circuito é um guia em português para quem está começando a estudar robótica e eletrônica com Arduino UNO R3. As atividades podem ser feitas em casa, começando no Tinkercad Circuits e passando para a bancada quando houver um kit físico.
 
-O site funciona em hospedagem estática, inclusive no GitHub Pages. Os estilos, scripts e diagramas são locais. O tema claro ou escuro é salvo no navegador. As fontes externas têm alternativas locais e o acesso às referências, às lojas e ao Tinkercad requer internet.
+## Objetivo do projeto
 
-## O que estudar
+Mostrar como um programa interage com um circuito real. Ao longo do guia, a pessoa aprende a ler sinais de botões e sensores, usar essas leituras para tomar decisões no código e controlar saídas como um LED. Os exercícios também ensinam a prever o que deve acontecer, testar uma hipótese e investigar por que o resultado foi diferente.
 
-| Seção | Conteúdo |
-| --- | --- |
-| Guia | Papel do Arduino na robótica, circuitos elétricos, primeiro teste no Tinkercad e leitura de um programa em C++ |
-| Peças | Fichas de placa, protoboard, jumpers, LEDs, resistores, botão, potenciômetro, LDR e acionamento de motores |
-| Práticas | Piscar o LED integrado, ler um botão, regular o brilho com PWM e automatizar uma luz com LDR |
-| PWM | Simulador de potenciômetro, conversão de escala, forma de onda, LED e motor virtuais |
-| Kit e links | Lista de peças, exemplos de kits no Brasil e documentação para continuar estudando |
+## O que o guia oferece
 
-Cada prática inclui as ligações, um sketch, o resultado esperado, uma variação para testar e sugestões para investigar falhas. As montagens físicas usam baixa tensão pelo USB. Desligue a alimentação para alterar fios e mantenha a bancada afastada da rede elétrica.
+- **Fundamentos e slides sobre Arduino.** Entenda o papel da placa, como os circuitos fecham e como ler os primeiros programas em C++.
+- **Primeiro teste no Tinkercad.** Adicione a placa virtual, execute um programa e observe o resultado antes de montar com peças reais.
+- **Fichas de componentes.** Consulte o que cada peça faz, como ligá-la e quais cuidados tomar para evitar curtos e aquecimento.
+- **Simulador PWM.** Ajuste um potenciômetro virtual e compare a forma de onda, o brilho do LED e a rotação estimada do motor.
+- **Kit e links.** Confira o material para as montagens, exemplos de onde encontrar as peças e referências para continuar estudando.
 
-## Arquivos
+## Práticas por nível
 
-- `index.html` contém o conteúdo, os diagramas SVG e os exemplos.
-- `style.css` define o layout responsivo e as fichas de componentes.
-- `script.js` controla a navegação por fragmentos, as fichas, a cópia de código e o simulador PWM.
+1. **Piscar um LED · Iniciante.** Controle o intervalo do LED integrado à placa.
+2. **Botão de comando · Iniciante.** Use uma entrada digital para acender um LED externo.
+3. **Controle de brilho · Intermediário.** Leia um potenciômetro e ajuste a saída PWM.
+4. **Luz automática · Avançado.** Use um sensor de luminosidade para acender ou apagar um LED conforme a luz do ambiente.
 
-Ao revisar uma mudança, abra uma prática em tela estreita, acesse uma ficha pelo teclado, feche com Esc, teste voltar no navegador e compare as leituras 0 e 1023 no simulador. As referências de eletrônica e C++ estão na seção Kit e links.
+Cada exercício traz a lista de peças, as ligações, o código, o resultado esperado e sugestões para testar variações ou investigar falhas.

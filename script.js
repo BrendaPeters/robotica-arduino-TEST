@@ -5,6 +5,7 @@ const routes = new Map(views.map(view => [view.id, view]));
 const navLinks = document.querySelectorAll('[data-nav]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const main = document.getElementById('conteudo');
+const siteFooter = document.querySelector('.site-footer');
 const sheet = document.getElementById('component-sheet');
 const sheetTitle = document.getElementById('sheet-title');
 const sheetContent = document.getElementById('sheet-content');
@@ -37,6 +38,10 @@ themeSwitch.addEventListener('click', () => {
   }
 });
 
+function syncFooterSpacing() {
+  document.documentElement.style.setProperty('--site-footer-height', `${siteFooter.offsetHeight}px`);
+}
+
 function showView(moveFocus = false) {
   const route = location.hash.slice(1);
   const activeView = routes.get(route) || routes.get('inicio');
@@ -45,7 +50,6 @@ function showView(moveFocus = false) {
     if (link.dataset.nav === activeView.dataset.view) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-
   if (moveFocus) {
     const heading = document.getElementById(activeView.getAttribute('aria-labelledby'));
     heading.tabIndex = -1;
@@ -54,18 +58,86 @@ function showView(moveFocus = false) {
   }
 }
 
+const partFilters = document.querySelector('.parts-filters');
+const partFilterButtons = [...partFilters.querySelectorAll('[data-part-filter]')];
+const partCards = document.querySelectorAll('[data-part-group]');
+
+partFilters.hidden = false;
+for (const button of partFilterButtons) {
+  button.addEventListener('click', () => {
+    const filter = button.dataset.partFilter;
+    for (const option of partFilterButtons) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+    for (const card of partCards) {
+      card.hidden = filter !== 'todos' && card.dataset.partGroup !== filter;
+    }
+  });
+}
+
 if (typeof sheet.showModal === 'function') {
+  const tabs = [...sheet.querySelectorAll('[data-sheet-tab]')];
+
+  function selectTopic(selectedTab) {
+    for (const tab of tabs) {
+      const selected = tab === selectedTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !selected;
+    }
+    sheetContent.scrollTop = 0;
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTopic(tab));
+    tab.addEventListener('keydown', event => {
+      const last = tabs.length - 1;
+      const nextIndex = {
+        ArrowLeft: index === 0 ? last : index - 1,
+        ArrowRight: index === last ? 0 : index + 1,
+        Home: 0,
+        End: last
+      }[event.key];
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      selectTopic(tabs[nextIndex]);
+      tabs[nextIndex].focus();
+    });
+  });
+
   document.querySelectorAll('.part > summary').forEach(summary => {
+    summary.setAttribute('aria-haspopup', 'dialog');
     summary.addEventListener('click', event => {
       event.preventDefault();
       activePart = summary.parentElement;
       sheetTitle.textContent = summary.querySelector('strong').textContent;
       sheetContent.append(activePart.querySelector('.part-content'));
+
+      for (const tab of tabs) {
+        const topic = tab.dataset.sheetTab;
+        const panel = sheetContent.querySelector(`[data-topic="${topic}"]`);
+        panel.id = `sheet-panel-${topic}`;
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+        tab.setAttribute('aria-controls', panel.id);
+      }
+
+      selectTopic(tabs[0]);
       sheet.showModal();
+      sheetContent.scrollTop = 0;
     });
   });
 
   sheet.addEventListener('close', () => {
+    for (const panel of sheetContent.querySelectorAll('[data-topic]')) {
+      panel.hidden = false;
+      panel.removeAttribute('id');
+      panel.removeAttribute('role');
+      panel.removeAttribute('aria-labelledby');
+      panel.removeAttribute('tabindex');
+    }
+    for (const tab of tabs) tab.removeAttribute('aria-controls');
     activePart.append(sheetContent.firstElementChild);
     activePart = null;
   });
@@ -96,13 +168,20 @@ document.querySelectorAll('[data-copy]').forEach(button => {
   });
 });
 
-document.querySelector('.skip-link').addEventListener('click', event => {
+document.querySelector('.skip-link')?.addEventListener('click', event => {
   event.preventDefault();
   main.focus();
 });
 document.documentElement.classList.add('js-ready');
+syncFooterSpacing();
 showView();
 window.addEventListener('hashchange', () => showView(true));
+if ('ResizeObserver' in window) {
+  const footerObserver = new ResizeObserver(syncFooterSpacing);
+  footerObserver.observe(siteFooter);
+} else {
+  window.addEventListener('resize', syncFooterSpacing);
+}
 
 // Simulador PWM
 const potSlider = document.getElementById('pot-slider');
@@ -182,7 +261,7 @@ function updateSimulator(adcRaw) {
   // Atualiza onda PWM
   updateWaveSVG(dutyRatio);
   if (waveCaption) {
-    waveCaption.textContent = `${dutyPercent}% em 5V (HIGH) / ${100 - dutyPercent}% em 0V (LOW)`;
+    waveCaption.textContent = `5 V: ${dutyPercent}% · 0 V: ${100 - dutyPercent}%`;
   }
 
   // Atualiza LED Virtual
@@ -193,18 +272,18 @@ function updateSimulator(adcRaw) {
     virtualLedBulb.style.filter = `brightness(${brightness}%)`;
   }
   if (ledStatusText) {
-    if (pwm === 0) ledStatusText.textContent = 'LED Apagado (PWM 0)';
-    else if (pwm < 85) ledStatusText.textContent = `Brilho Baixo (PWM ${pwm})`;
-    else if (pwm < 180) ledStatusText.textContent = `Brilho Médio (PWM ${pwm})`;
-    else if (pwm < 255) ledStatusText.textContent = `Brilho Alto (PWM ${pwm})`;
-    else ledStatusText.textContent = 'Brilho Máximo 100% (PWM 255)';
+    if (pwm === 0) ledStatusText.textContent = 'Apagado';
+    else if (pwm < 85) ledStatusText.textContent = 'Brilho baixo';
+    else if (pwm < 180) ledStatusText.textContent = 'Brilho médio';
+    else if (pwm < 255) ledStatusText.textContent = 'Brilho alto';
+    else ledStatusText.textContent = 'Brilho máximo';
   }
 
   // Atualiza texto do Motor DC
   if (motorStatusText) {
-    if (pwm === 0) motorStatusText.textContent = 'Motor Parado (0 RPM)';
-    else if (pwm < 55) motorStatusText.textContent = `Zona de Inércia / Baixo Torque (${dutyPercent}%)`;
-    else motorStatusText.textContent = `Velocidade: ${dutyPercent}% (~${Math.round(dutyRatio * 4500)} RPM)`;
+    if (pwm === 0) motorStatusText.textContent = 'Parado';
+    else if (pwm < 55) motorStatusText.textContent = 'Baixo torque';
+    else motorStatusText.textContent = `≈ ${Math.round(dutyRatio * 4500)} RPM`;
   }
 }
 

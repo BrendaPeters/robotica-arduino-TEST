@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Guia de Arduino UNO para estudar em casa: primeiros circuitos, Tinkercad, componentes, código e práticas por nível.">
-  <meta name="theme-color" content="#103f3b">
+  <meta name="description" content="Guia de Arduino UNO para estudar em casa: primeiros circuitos, Tinkercad, componentes, código e práticas">
+  <meta name="theme-color" content="#0C2E3B">
   <title>Robótica em Circuito | Guia de Arduino UNO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +13,31 @@
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="site-ambient" aria-hidden="true">
+    <div class="ambient-gradient"></div>
+    <svg class="ambient-traces ambient-traces-left" viewBox="0 0 120 360" focusable="false">
+      <defs>
+        <path id="ambient-track-a" pathLength="1" d="M0 74h25l20 20h33"/>
+        <path id="ambient-track-b" pathLength="1" d="M0 163h18l24-24h31l19 19h13"/>
+        <path id="ambient-track-c" pathLength="1" d="M0 270h34l23-23h27"/>
+      </defs>
+      <g id="ambient-circuit">
+        <g class="ambient-wiring">
+          <use href="#ambient-track-a"/><circle cx="81" cy="94" r="3"/>
+          <use href="#ambient-track-b"/><circle cx="108" cy="158" r="3"/>
+          <use href="#ambient-track-c"/><circle cx="87" cy="247" r="3"/>
+        </g>
+        <g>
+          <use class="ambient-signal" href="#ambient-track-a"/>
+          <use class="ambient-signal" href="#ambient-track-b"/>
+          <use class="ambient-signal" href="#ambient-track-c"/>
+        </g>
+      </g>
+    </svg>
+    <svg class="ambient-traces ambient-traces-right" viewBox="0 0 120 360" focusable="false">
+      <use href="#ambient-circuit"/>
+    </svg>
+  </div>
   <header class="site-header">
     <div class="shell header-inner">
       <a href="#inicio" class="brand">
@@ -26,14 +50,23 @@
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#inicio" data-nav="guia">Guia</a>
         <a href="#bancada" data-nav="bancada">Peças</a>
-        <a href="#atividades" data-nav="praticas">Práticas</a>
         <a href="#simulador-pwm" data-nav="pwm">PWM</a>
+        <a href="#atividades" data-nav="praticas">Práticas</a>
         <a href="#kit" data-nav="kit">Kit e links</a>
       </nav>
-      <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Modo escuro" hidden>
-        <span class="theme-switch-track" aria-hidden="true"></span>
-        <span>Escuro</span>
-      </button>
+      <div class="header-controls">
+        <label class="ambient-toggle" title="Pausar ou retomar a animação de fundo">
+          <input type="checkbox" id="pause-ambient" aria-label="Pausar animação de fundo">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path class="ambient-pause-icon" d="M6 4v10m6-10v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path class="ambient-play-icon" d="m6 4 8 5-8 5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </label>
+        <button type="button" class="theme-switch" id="theme-switch" role="switch" aria-checked="false" aria-label="Modo escuro" hidden>
+          <span class="theme-switch-track" aria-hidden="true"></span>
+          <span>Escuro</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -43,32 +76,52 @@
         <div class="hero-copy">
           <p class="eyebrow">Guia de Arduino UNO R3</p>
           <h1 id="inicio-title" class="wordmark">Robótica <span>em Circuito<span class="wordmark-dot">.</span></span></h1>
-          <p>Aprenda a programar uma placa, simule seu primeiro circuito e leve o teste para a bancada quando tiver um kit.</p>
+          <p>Aprenda a programar em C++, simule seu primeiro circuito e teste em um kit próprio</p>
           <div class="actions">
             <a class="button primary" href="#tinkercad">Começar no Tinkercad</a>
             <a class="button secondary" href="#atividades">Ver práticas</a>
           </div>
         </div>
         <figure class="hero-figure">
-          <svg viewBox="0 0 360 264" role="img" aria-label="Ilustração de um circuito em série: pino digital D9, resistor de 220 ohms, LED e retorno ao GND.">
-            <defs>
-              <pattern id="bench-dots" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="1" fill="#94d1bb" opacity=".23"/>
-              </pattern>
-            </defs>
-            <rect width="360" height="264" fill="url(#bench-dots)"/>
-            <g fill="none" stroke="#b3edd1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M48 93h58m59 0h65m25 0h54v96H48"/>
-              <rect x="106" y="83" width="59" height="20" rx="2"/>
-              <path d="M230 80v26l25-13zm25 0v26m-18-35 12-12m-6 0h6v6m3 10 12-12m-6 0h6v6"/>
-              <circle cx="48" cy="93" r="4"/><circle cx="48" cy="189" r="4"/>
+          <svg id="linhas" viewBox="0 0 842 595" role="img" aria-labelledby="arduino-hero-title">
+            <title id="arduino-hero-title">Ilustração da placa Arduino UNO</title>
+            <g fill="none" stroke="currentColor" stroke-miterlimit="3">
+              <g stroke-width="14.3">
+                <path pathLength="1" d="M778 40v96"/>
+                <path pathLength="1" d="M774.9 130.5l40 41.8"/>
+                <path pathLength="1" d="M811.4 168.3l4.7 289.9"/>
+                <path pathLength="1" d="M819.2 452l-35.2 36.2"/>
+                <path pathLength="1" d="M786.3 482.3l1.6 79"/>
+                <path pathLength="1" d="M795.2 565.4l-699.5 3"/>
+                <path pathLength="1" d="M778 40H98"/>
+                <path pathLength="1" d="M102.4 568.5l-.4-45.1"/>
+                <path pathLength="1" d="M102.2 431.1l.2-172.3"/>
+                <path pathLength="1" d="M98 143.4V40"/>
+              </g>
+              <path pathLength="1" stroke-width="21.2" d="M400.4 157.2a40.1 39.1 0 1 1 80.2 0 40.1 39.1 0 1 1-80.2 0Z"/>
+              <path pathLength="1" stroke-width="20.1" d="M486.5 159.8a41 38 0 1 1 82 0 41 38 0 1 1-82 0Z"/>
+              <path pathLength="1" stroke-width="8" d="M510.3 158.6l36.2.4"/>
+              <path pathLength="1" stroke-width="6.4" d="M529.3 140.4l-.6 36.7"/>
+              <path pathLength="1" stroke-width="6.4" d="M425 158.8l30.2-.4"/>
+              <path pathLength="1" stroke-width="24.5" d="M354.7 526.9l212.4.2"/>
+              <path pathLength="1" stroke-width="23.8" d="M583.1 527l164.5-.1"/>
+              <path pathLength="1" stroke-width="19.1" d="M259 72h239"/>
+              <path pathLength="1" stroke-width="19.1" d="M555 72h168"/>
+              <ellipse pathLength="1" cx="170.3" cy="88.8" rx="17.15" ry="15.72" stroke-width="10"/>
+              <path pathLength="1" stroke-width="3" d="M134 62h73v52h-73z"/>
+              <path pathLength="1" stroke-width="79" d="m368.2 394.4 355.8 2"/>
+              <path pathLength="1" stroke-width="106" d="m39.6 199.4 130.5 1.1"/>
+              <path pathLength="1" stroke-width="85" d="m78.8 476.7 130.6 1.1"/>
+              <path pathLength="1" stroke-width="31" d="m189.1 358.4-.2 46"/>
+              <path pathLength="1" stroke-width="49" d="m243.7 179.6-.2 46"/>
+              <path pathLength="1" stroke-width="37" d="M730.8 238.8l.7 63.6"/>
+              <path pathLength="1" stroke-width="37" d="M342.9 123.1l-63.6-.5"/>
+              <ellipse pathLength="1" cx="640.7" cy="157.9" rx="57.4" ry="37.3" stroke-width="4.3"/>
+              <ellipse pathLength="1" cx="279.3" cy="480.6" rx="27.5" ry="24.7" stroke-width="9"/>
+              <ellipse pathLength="1" cx="350.1" cy="479.3" rx="27.5" ry="24.7" stroke-width="9"/>
             </g>
-            <g fill="#e3f5ec" font-family="monospace" font-size="15">
-              <text x="36" y="70">D9</text><text x="108" y="129">220 Ω</text>
-              <text x="225" y="129">LED</text><text x="34" y="218">GND</text>
-            </g>
+            <text x="600.6" y="169.6" fill="currentColor" font-family="Arial, sans-serif" font-size="34">UNO</text>
           </svg>
-          <figcaption><span>Figura 01</span> Saída digital com LED em série</figcaption>
         </figure>
       </div>
 
@@ -87,6 +140,10 @@
       <header class="view-head">
         <h2 id="fundamentos-title">Arduino e robótica</h2>
         <p>O que acontece entre apertar um botão e ver o circuito responder?</p>
+        <div class="actions">
+          <a class="button secondary" href="https://canva.link/ad4r5io3iewhow9">Slides sobre Arduino · Parte 1</a>
+          <a class="button secondary" href="https://canva.link/23hyuh6ok0z2gns">Slides sobre Arduino · Parte 2</a>
+        </div>
       </header>
       <div class="reading-grid">
         <div class="prose">
@@ -176,116 +233,320 @@ void loop() {
     <section id="bancada" data-view="bancada" aria-labelledby="bancada-title">
       <header class="view-head">
         <h2 id="bancada-title">Peças de bancada</h2>
-        <p>Abra uma ficha para identificar a peça, ver como ela entra no circuito e conferir o que pode dar errado.</p>
+        <p>Escolha uma peça para consultar o uso e os cuidados.</p>
       </header>
-      <div class="parts-list">
-        <div class="parts-group">
-          <h3>Placa e montagem</h3>
-          <details class="part">
-            <summary><strong>Arduino UNO R3</strong><span>Controla entradas e saídas</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>É a placa que executa o programa. Os pinos digitais servem para ler estados e comandar saídas; A0–A5 podem medir uma tensão. D3, D5, D6, D9, D10 e D11 têm saída PWM.</p>
-              <h3>Como usar</h3><p>Use o cabo USB de dados para alimentar a placa e carregar o programa. Procure os rótulos do pino e do GND no próprio UNO.</p>
-              <h3>O que evitar</h3><p>Evite unir 5 V ao GND ou ligar duas saídas diretamente: uma pode tentar manter HIGH enquanto a outra impõe LOW. O UNO R3 especifica 20 mA por pino de E/S; projete abaixo desse limite e não alimente motores pelos pinos.</p>
-              <a href="#pratica-piscar">Usar na prática: Piscar um LED →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Protoboard</strong><span>Conecta peças sem solda</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Por dentro da protoboard, furos formam grupos ligados por lâminas metálicas. No corpo central, em modelos comuns, são grupos de cinco em cada lado do vão.</p>
-              <h3>Como usar</h3><p>Ponha os terminais de uma peça em grupos diferentes. Use os trilhos laterais para distribuir 5 V e GND quando a prática precisar deles.</p>
-              <h3>O que evitar</h3><p>O vão central separa os lados. Alguns trilhos laterais têm uma interrupção no meio. Com tudo desligado, confira a continuidade com multímetro se tiver dúvida. Colocar dois terminais no mesmo grupo pode anular a função da peça.</p>
-              <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Jumpers</strong><span>Ligam pontos do circuito</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Os jumpers são fios prontos para conectar terminais da placa e da protoboard. Para as práticas, use macho–macho.</p>
-              <h3>Como usar</h3><p>Reserve uma cor para GND e outra para 5 V. Trace cada fio até o destino antes de alimentar.</p>
-              <h3>O que evitar</h3><p>A cor organiza a montagem, mas não indica a tensão por si só. Troque fios com a alimentação desconectada e substitua jumpers frouxos ou com cobre exposto.</p>
-              <a href="#pratica-dimmer">Usar na prática: Controle de brilho →</a>
-            </div>
-          </details>
-        </div>
-        <div class="parts-group">
-          <h3>Sinais e controle</h3>
-          <details class="part">
-            <summary><strong>LED</strong><span>Mostra o estado de uma saída</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Um LED emite luz com corrente no sentido direto. Em LEDs comuns, a perna mais longa costuma ser o ânodo (+) e o lado chato do corpo marca o cátodo (−).</p>
-              <h3>Como usar</h3><p>Use um LED vermelho e um resistor de 220 Ω em série nas práticas. Leve o cátodo ao GND e o ânodo à saída pelo resistor.</p>
-              <h3>O que evitar</h3><p>Sem o resistor, a corrente pode ultrapassar o limite do LED e do pino. Se o LED não acender, desligue e reveja a polaridade antes de trocar a peça.</p>
-              <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Resistor</strong><span>Limita corrente ou forma um divisor</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>O valor em ohms diz quanta resistência o componente oferece. Nas práticas, 220 Ω limita a corrente do LED e 10 kΩ forma um divisor com o LDR.</p>
-              <h3>Como usar</h3><p>Pode ser colocado em qualquer sentido. Leia as faixas ou meça com o multímetro fora do circuito e sem alimentação.</p>
-              <h3>O que evitar</h3><p>Valor em ohms e potência em watts são especificações diferentes. Um resistor de valor baixo direto entre 5 V e GND pode dissipar calor além do que suporta e queimar.</p>
-              <a href="#pratica-luz">Usar na prática: Luz automática →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Botão tátil</strong><span>Cria uma entrada digital</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Ao pressionar, o botão une dois contatos. Em botões de quatro pernas, há dois pares que já estão conectados internamente.</p>
-              <h3>Como usar</h3><p>Escolha dois terminais que só tenham continuidade com o botão pressionado. Ligue um a D2 e outro a GND. Com INPUT_PULLUP, solto é HIGH e pressionado é LOW.</p>
-              <h3>O que evitar</h3><p>Se sempre ler LOW, verifique se usou um par sempre unido. Não ligue o botão diretamente entre 5 V e GND: pressioná-lo fecharia um curto.</p>
-              <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Potenciômetro</strong><span>Fornece uma leitura variável</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Um potenciômetro linear de 10 kΩ funciona como divisor de tensão. O eixo move o contato central entre as duas extremidades.</p>
-              <h3>Como usar</h3><p>Ligue uma extremidade a 5 V, a outra ao GND e o meio ao A0. Girar o eixo muda a leitura entre os extremos.</p>
-              <h3>O que evitar</h3><p>Identifique o terminal central antes de alimentar. Trocar as extremidades inverte o sentido do controle; ligar o cursor como alimentação pode colocar uma resistência muito baixa entre os trilhos.</p>
-              <a href="#pratica-dimmer">Usar na prática: Controle de brilho →</a>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>LDR</strong><span>Detecta mudanças de luz</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>A resistência do LDR costuma diminuir quando recebe mais luz. O UNO mede tensão no A0, por isso usamos um resistor fixo para formar um divisor.</p>
-              <h3>Como usar</h3><p>Ligue o LDR entre 5 V e A0 e o resistor de 10 kΩ entre A0 e GND. Nessa posição, mais luz tende a aumentar a leitura.</p>
-              <h3>O que evitar</h3><p>Posicione o sensor longe do próprio LED, para evitar que a luminária altere a luz medida e fique alternando. Os limites dependem do ambiente e do sensor.</p>
-              <a href="#pratica-luz">Usar na prática: Luz automática →</a>
-            </div>
-          </details>
-        </div>
-        <div class="parts-group">
-          <h3>Para projetos futuros</h3>
-          <details class="part">
-            <summary><strong>Motor DC</strong><span>Converte energia elétrica em movimento</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>A bobina do motor estabelece um campo magnético e produz rotação. A corrente de partida ou com o eixo travado pode superar a corrente normal de uso.</p>
-              <h3>Como usar</h3><p>Para usar com Arduino, escolha um driver e uma fonte pela tensão e pela corrente do motor, inclusive a corrente de partida. Use PWM como sinal de comando para o driver.</p>
-              <h3>O que evitar</h3><p>Não ligue o motor a um pino do UNO. A corrente pode danificar a saída, e a bobina gera picos ao desligar. Siga o circuito e as proteções do driver e prenda a montagem antes de testar.</p>
-            </div>
-          </details>
-          <details class="part">
-            <summary><strong>Driver e diodo</strong><span>Protegem o comando de um motor</span></summary>
-            <div class="part-content">
-              <h3>O que é</h3><p>Um driver usa um sinal de controle para chavear a corrente de uma carga. Em um acionamento simples com transistor, um diodo de roda livre oferece caminho para a corrente da bobina quando ela é desligada.</p>
-              <h3>Como usar</h3><p>Use o esquema do fabricante do módulo. Em um chaveamento unidirecional típico, o diodo fica em paralelo com a bobina, com a faixa no lado positivo.</p>
-              <h3>O que evitar</h3><p>Diodo invertido nesse circuito pode causar curto quando o transistor ligar. Módulos com recirculação incorporada e pontes H usam arranjos próprios; não copie a ligação de um motor diretamente para outro driver.</p>
-            </div>
-          </details>
-        </div>
+      <div class="parts-filters" role="group" aria-label="Filtrar componentes" hidden>
+        <button type="button" data-part-filter="todos" aria-pressed="true">Todas</button>
+        <button type="button" data-part-filter="montagem" aria-pressed="false">Montagem</button>
+        <button type="button" data-part-filter="sinais" aria-pressed="false">Sinais</button>
+        <button type="button" data-part-filter="motores" aria-pressed="false">Motores</button>
       </div>
-      <div class="inline-note">
-        <h3>Antes de energizar</h3>
-        <p>Retire o USB e qualquer outra fonte antes de trocar fios. Confira se há um caminho pelo componente até GND. Se 5 V e GND estiverem unidos diretamente, a corrente fica limitada principalmente pela fonte e pelos fios. Isso pode aquecer a montagem ou danificar a placa.</p>
-        <details>
-          <summary>Choques, calor e alimentação</summary>
-          <p>As práticas usam baixa tensão via USB e bancada seca. Mantenha o circuito longe de tomadas, fios da rede elétrica e fontes abertas. A rede oferece risco grave de choque. Mesmo em 5 V, um curto pode aquecer fios ou componentes. Se houver cheiro, fumaça ou aquecimento inesperado, corte a alimentação e deixe as peças esfriarem antes de tocar e revisar.</p>
-          <p>Um resistor transforma energia em calor. A potência é <code>P = V² ÷ R</code> quando você conhece a tensão sobre ele. Um resistor de 10 Ω ligado sozinho entre 5 V e GND dissiparia idealmente 2,5 W, dez vezes a potência nominal de um resistor de ¼ W. Escolha o valor e a potência para o circuito, e desligue ao notar aquecimento.</p>
+      <div class="parts-list">
+        <details class="part" data-part-group="montagem">
+          <summary><strong>Arduino UNO R3</strong><span>Controla entradas e saídas</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>É a placa que executa o programa. Os pinos digitais servem para ler estados e comandar saídas; A0–A5 podem medir uma tensão. D3, D5, D6, D9, D10 e D11 têm saída PWM.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Use o cabo USB de dados para alimentar a placa e carregar o programa. Procure os rótulos do pino e do GND no próprio UNO.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Evite unir 5 V ao GND ou ligar duas saídas diretamente: uma pode tentar manter HIGH enquanto a outra impõe LOW. O UNO R3 especifica 20 mA por pino de E/S; projete abaixo desse limite e não alimente motores pelos pinos.</p>
+            </section>
+            <a href="#pratica-piscar">Usar na prática: Piscar um LED →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="montagem">
+          <summary><strong>Protoboard</strong><span>Conecta peças sem solda</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Por dentro da protoboard, furos formam grupos ligados por lâminas metálicas. No corpo central, em modelos comuns, são grupos de cinco em cada lado do vão.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Ponha os terminais de uma peça em grupos diferentes. Use os trilhos laterais para distribuir 5 V e GND quando a prática precisar deles.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>O vão central separa os lados. Alguns trilhos laterais têm uma interrupção no meio. Com tudo desligado, confira a continuidade com multímetro se tiver dúvida. Colocar dois terminais no mesmo grupo pode anular a função da peça.</p>
+            </section>
+            <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="montagem">
+          <summary><strong>Jumpers</strong><span>Ligam pontos do circuito</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Os jumpers são fios prontos para conectar terminais da placa e da protoboard. Para as práticas, use macho–macho.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Reserve uma cor para GND e outra para 5 V. Trace cada fio até o destino antes de alimentar.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>A cor organiza a montagem, mas não indica a tensão por si só. Troque fios com a alimentação desconectada e substitua jumpers frouxos ou com cobre exposto.</p>
+            </section>
+            <a href="#pratica-dimmer">Usar na prática: Controle de brilho →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="sinais">
+          <summary><strong>LED</strong><span>Mostra o estado de uma saída</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Um LED emite luz com corrente no sentido direto. Em LEDs comuns, a perna mais longa costuma ser o ânodo (+) e o lado chato do corpo marca o cátodo (−).</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Use um LED vermelho e um resistor de 220 Ω em série nas práticas. Leve o cátodo ao GND e o ânodo à saída pelo resistor.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Sem o resistor, a corrente pode ultrapassar o limite do LED e do pino. Se o LED não acender, desligue e reveja a polaridade antes de trocar a peça.</p>
+            </section>
+            <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="sinais">
+          <summary><strong>Resistor</strong><span>Limita corrente ou forma um divisor</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>O valor em ohms diz quanta resistência o componente oferece. Nas práticas, 220 Ω limita a corrente do LED e 10 kΩ forma um divisor com o LDR.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Pode ser colocado em qualquer sentido. Leia as faixas ou meça com o multímetro fora do circuito e sem alimentação.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Valor em ohms e potência em watts são especificações diferentes. Um resistor de valor baixo direto entre 5 V e GND pode dissipar calor além do que suporta e queimar.</p>
+            </section>
+            <a href="#pratica-luz">Usar na prática: Luz automática →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="sinais">
+          <summary><strong>Botão tátil</strong><span>Cria uma entrada digital</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Ao pressionar, o botão une dois contatos. Em botões de quatro pernas, há dois pares que já estão conectados internamente.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Escolha dois terminais que só tenham continuidade com o botão pressionado. Ligue um a D2 e outro a GND. Com INPUT_PULLUP, solto é HIGH e pressionado é LOW.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Se sempre ler LOW, verifique se usou um par sempre unido. Não ligue o botão diretamente entre 5 V e GND: pressioná-lo fecharia um curto.</p>
+            </section>
+            <a href="#pratica-botao">Usar na prática: Botão de comando →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="sinais">
+          <summary><strong>Potenciômetro</strong><span>Fornece uma leitura variável</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Um potenciômetro linear de 10 kΩ funciona como divisor de tensão. O eixo move o contato central entre as duas extremidades.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Ligue uma extremidade a 5 V, a outra ao GND e o meio ao A0. Girar o eixo muda a leitura entre os extremos.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Identifique o terminal central antes de alimentar. Trocar as extremidades inverte o sentido do controle; ligar o cursor como alimentação pode colocar uma resistência muito baixa entre os trilhos.</p>
+            </section>
+            <a href="#pratica-dimmer">Usar na prática: Controle de brilho →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="sinais">
+          <summary><strong>LDR</strong><span>Detecta mudanças de luz</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>A resistência do LDR costuma diminuir quando recebe mais luz. O UNO mede tensão no A0, por isso usamos um resistor fixo para formar um divisor.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Ligue o LDR entre 5 V e A0 e o resistor de 10 kΩ entre A0 e GND. Nessa posição, mais luz tende a aumentar a leitura.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Posicione o sensor longe do próprio LED, para evitar que a luminária altere a luz medida e fique alternando. Os limites dependem do ambiente e do sensor.</p>
+            </section>
+            <a href="#pratica-luz">Usar na prática: Luz automática →</a>
+          </div>
+        </details>
+        <details class="part" data-part-group="motores">
+          <summary><strong>Motor DC</strong><span>Converte energia elétrica em movimento</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>A bobina do motor estabelece um campo magnético e produz rotação. A corrente de partida ou com o eixo travado pode superar a corrente normal de uso.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Para usar com Arduino, escolha um driver e uma fonte pela tensão e pela corrente do motor, inclusive a corrente de partida. Use PWM como sinal de comando para o driver.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Não ligue o motor a um pino do UNO. A corrente pode danificar a saída, e a bobina gera picos ao desligar. Siga o circuito e as proteções do driver e prenda a montagem antes de testar.</p>
+            </section>
+          </div>
+        </details>
+        <details class="part" data-part-group="motores">
+          <summary><strong>Driver e diodo</strong><span>Protegem o comando de um motor</span></summary>
+          <div class="part-content">
+            <section class="part-topic" data-topic="visao">
+              <h3>O que é</h3>
+              <p>Um driver usa um sinal de controle para chavear a corrente de uma carga. Em um acionamento simples com transistor, um diodo de roda livre oferece caminho para a corrente da bobina quando ela é desligada.</p>
+            </section>
+            <section class="part-topic" data-topic="ligacao">
+              <h3>Como usar</h3>
+              <p>Use o esquema do fabricante do módulo. Em um chaveamento unidirecional típico, o diodo fica em paralelo com a bobina, com a faixa no lado positivo.</p>
+            </section>
+            <section class="part-topic" data-topic="cuidados">
+              <h3>O que evitar</h3>
+              <p>Diodo invertido nesse circuito pode causar curto quando o transistor ligar. Módulos com recirculação incorporada e pontes H usam arranjos próprios; não copie a ligação de um motor diretamente para outro driver.</p>
+            </section>
+          </div>
         </details>
       </div>
+      <details class="parts-safety">
+        <summary>
+          <svg class="parts-safety-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.3 4.6 3 17.3a2 2 0 0 0 1.7 3h14.6a2 2 0 0 0 1.7-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/>
+            <path d="M12 9v4m0 3.3v.2" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Cuidados antes de energizar</span>
+        </summary>
+        <div class="parts-safety-content">
+          <section>
+            <h3>Ligações e curtos</h3>
+            <p>Retire o USB e qualquer outra fonte antes de trocar fios. Confira se há um caminho pelo componente até GND. Se 5 V e GND estiverem unidos diretamente, a corrente fica limitada principalmente pela fonte e pelos fios. Isso pode aquecer a montagem ou danificar a placa.</p>
+          </section>
+          <section>
+            <h3>Choque e aquecimento</h3>
+            <p>As práticas usam baixa tensão via USB e bancada seca. Mantenha o circuito longe de tomadas, fios da rede elétrica e fontes abertas. A rede oferece risco grave de choque. Mesmo em 5 V, um curto pode aquecer fios ou componentes.</p>
+            <p>Se houver cheiro, fumaça ou aquecimento inesperado, corte a alimentação e deixe as peças esfriarem antes de tocar e revisar.</p>
+          </section>
+          <section>
+            <h3>Potência do resistor</h3>
+            <p>Um resistor transforma energia em calor. A potência é <code>P = V² ÷ R</code> quando você conhece a tensão sobre ele. Um resistor de 10 Ω ligado sozinho entre 5 V e GND dissiparia idealmente 2,5 W, dez vezes a potência nominal de um resistor de ¼ W.</p>
+            <p>Escolha o valor e a potência para o circuito, e desligue ao notar aquecimento.</p>
+          </section>
+        </div>
+      </details>
+    </section>
+
+    <section id="simulador-pwm" data-view="pwm" aria-labelledby="pwm-title">
+      <header class="view-head">
+        <h2 id="pwm-title">Simulador PWM</h2>
+      </header>
+      <div class="pwm-simulator-card">
+        <div class="sim-controls-row">
+          <label for="pot-slider" class="slider-label">
+            <span>Potenciômetro em <code>A0</code></span>
+            <strong id="sim-adc-badge" class="mono-val">0 / 1023</strong>
+          </label>
+          <input type="range" id="pot-slider" min="0" max="1023" value="0" class="pot-range">
+          <div class="sim-presets">
+            <button type="button" class="preset-btn" data-adc="0">0%</button>
+            <button type="button" class="preset-btn" data-adc="256">25%</button>
+            <button type="button" class="preset-btn" data-adc="512">50%</button>
+            <button type="button" class="preset-btn" data-adc="768">75%</button>
+            <button type="button" class="preset-btn" data-adc="1023">100%</button>
+          </div>
+        </div>
+
+        <!-- Métricas calculadas em tempo real -->
+        <div class="sim-metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Entrada A0</span>
+            <strong class="metric-value mono-val" id="sim-adc-val">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Saída PWM</span>
+            <strong class="metric-value mono-val metric-emphasis" id="sim-pwm-val">0</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Tensão média</span>
+            <strong class="metric-value mono-val metric-emphasis" id="sim-volt-val">0.00 V</strong>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Ciclo ativo</span>
+            <strong class="metric-value mono-val metric-emphasis" id="sim-duty-val">0%</strong>
+          </div>
+        </div>
+
+        <!-- Visualizadores: Onda PWM + LED Virtual + Motor DC SVG -->
+        <div class="sim-visuals-grid">
+          <!-- Onda Quadrada Duty Cycle -->
+          <div class="visual-box visual-wave">
+            <h3>Onda PWM · 490 Hz</h3>
+            <svg viewBox="0 0 260 95" class="pwm-wave-svg" id="pwm-wave-svg" aria-label="Gráfico de onda quadrada PWM">
+              <line x1="15" y1="20" x2="245" y2="20" stroke="var(--sim-grid)" stroke-dasharray="3 3"/>
+              <line x1="15" y1="75" x2="245" y2="75" stroke="var(--sim-grid)" stroke-dasharray="3 3"/>
+              <text x="4" y="24" fill="var(--sim-detail)" font-size="9" font-family="monospace">5V</text>
+              <text x="4" y="78" fill="var(--sim-detail)" font-size="9" font-family="monospace">0V</text>
+              <path id="pwm-wave-path" d="M 25 75 L 245 75" fill="none" stroke="var(--sim-wave)" stroke-width="3"/>
+            </svg>
+            <p class="visual-caption" id="wave-caption">5 V: 0% · 0 V: 100%</p>
+          </div>
+
+          <!-- LED Virtual -->
+          <div class="visual-box">
+            <h3>LED · pino ~9</h3>
+            <div class="virtual-led-stage">
+              <div class="led-glow-aura" id="led-glow-aura"></div>
+              <svg width="70" height="90" viewBox="0 0 70 90">
+                <path id="virtual-led-bulb" d="M20 45 C20 20, 50 20, 50 45 L50 62 L20 62 Z" fill="var(--sim-led)"/>
+                <rect x="17" y="60" width="36" height="6" rx="2" fill="var(--blue-700)"/>
+                <line x1="27" y1="66" x2="27" y2="88" stroke="var(--sim-detail)" stroke-width="3"/>
+                <line x1="43" y1="66" x2="43" y2="82" stroke="var(--sim-detail)" stroke-width="3"/>
+              </svg>
+            </div>
+            <p class="visual-caption" id="led-status-text">Apagado</p>
+          </div>
+
+          <!-- Motor DC Virtual com Hélice SVG -->
+          <div class="visual-box">
+            <h3>Motor · pino ~10</h3>
+            <div class="virtual-motor-stage">
+              <svg width="92" height="92" viewBox="0 0 100 100" id="motor-propeller-svg">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--sim-grid)" stroke-width="2" stroke-dasharray="4 4"/>
+                <g id="propeller-rotor" style="transform-origin: 50px 50px;">
+                  <ellipse cx="50" cy="22" rx="9" ry="22" fill="#E8616B"/>
+                  <ellipse cx="50" cy="78" rx="9" ry="22" fill="#E8616B"/>
+                  <ellipse cx="22" cy="50" rx="22" ry="9" fill="#A65E65"/>
+                  <ellipse cx="78" cy="50" rx="22" ry="9" fill="#A65E65"/>
+                  <circle cx="50" cy="50" r="10" fill="var(--blue-100)" stroke="var(--blue-900)" stroke-width="3"/>
+                </g>
+              </svg>
+            </div>
+            <p class="visual-caption" id="motor-status-text">Parado</p>
+          </div>
+        </div>
+      </div>
+      <details class="sim-more">
+        <summary>Código e notas da simulação</summary>
+        <div class="live-code-strip">
+          <code>int v = <span id="code-v">0</span>; &nbsp;// analogRead(A0)</code>
+          <code>int pwm = map(<span id="code-v2">0</span>, 0, 1023, 0, 255); &nbsp;// Resultado: <strong id="code-pwm">0</strong></code>
+          <code>analogWrite(9, <span id="code-pwm2">0</span>);</code>
+        </div>
+        <p>A tensão média e o giro são aproximações. A entrada A0 vai de 0 a 1023 e a saída PWM, de 0 a 255. Um motor físico precisa de um driver e de uma alimentação dimensionada para ele.</p>
+        <a href="#pratica-dimmer">Testar o brilho com um LED →</a>
+      </details>
     </section>
 
     <section id="atividades" data-view="praticas" aria-labelledby="praticas-title">
@@ -324,10 +585,19 @@ void loop() {
 
     <section id="pratica-piscar" data-view="praticas" aria-labelledby="title-piscar">
       <a class="back-link" href="#atividades">← Práticas por nível</a>
-      <header class="view-head">
-        <p class="eyebrow">Iniciante · 01</p>
-        <h2 id="title-piscar">Piscar um LED</h2>
-        <p>Controle o tempo de acender e apagar usando o LED da própria placa.</p>
+      <header class="view-head lesson-head">
+        <div>
+          <p class="eyebrow">Iniciante · 01</p>
+          <h2 id="title-piscar">Piscar um LED</h2>
+          <p>Controle o tempo de acender e apagar usando o LED da própria placa.</p>
+        </div>
+        <a class="button primary lesson-next" href="#pratica-botao">
+          <span class="lesson-next-copy">
+            <small>Próxima prática</small>
+            <strong>Botão de comando</strong>
+          </span>
+          <span class="lesson-next-arrow" aria-hidden="true">→</span>
+        </a>
       </header>
       <div class="lesson-layout">
         <div class="lesson-stages">
@@ -370,15 +640,23 @@ void loop() {
           <p><a href="#codigo">Como ler um programa em C++</a></p>
         </div>
       </div>
-      <div class="actions next-link"><a class='button primary' href='#pratica-botao'>Próxima: Botão de comando →</a></div>
     </section>
 
     <section id="pratica-botao" data-view="praticas" aria-labelledby="title-botao">
       <a class="back-link" href="#atividades">← Práticas por nível</a>
-      <header class="view-head">
-        <p class="eyebrow">Iniciante · 02</p>
-        <h2 id="title-botao">Botão de comando</h2>
-        <p>Leia um comando digital e acenda um LED externo enquanto o botão estiver pressionado.</p>
+      <header class="view-head lesson-head">
+        <div>
+          <p class="eyebrow">Iniciante · 02</p>
+          <h2 id="title-botao">Botão de comando</h2>
+          <p>Leia um comando digital e acenda um LED externo enquanto o botão estiver pressionado.</p>
+        </div>
+        <a class="button primary lesson-next" href="#pratica-dimmer">
+          <span class="lesson-next-copy">
+            <small>Próxima prática</small>
+            <strong>Controle de brilho</strong>
+          </span>
+          <span class="lesson-next-arrow" aria-hidden="true">→</span>
+        </a>
       </header>
       <div class="lesson-layout">
         <div class="lesson-stages">
@@ -423,15 +701,23 @@ void loop() {
           <p><a href="#codigo">Como ler um programa em C++</a></p>
         </div>
       </div>
-      <div class="actions next-link"><a class='button primary' href='#pratica-dimmer'>Próxima: Controle de brilho →</a></div>
     </section>
 
     <section id="pratica-dimmer" data-view="praticas" aria-labelledby="title-dimmer">
       <a class="back-link" href="#atividades">← Práticas por nível</a>
-      <header class="view-head">
-        <p class="eyebrow">Intermediário · 03</p>
-        <h2 id="title-dimmer">Controle de brilho</h2>
-        <p>Use o potenciômetro para mudar o brilho do LED com PWM.</p>
+      <header class="view-head lesson-head">
+        <div>
+          <p class="eyebrow">Intermediário · 03</p>
+          <h2 id="title-dimmer">Controle de brilho</h2>
+          <p>Use o potenciômetro para mudar o brilho do LED com PWM.</p>
+        </div>
+        <a class="button primary lesson-next" href="#pratica-luz">
+          <span class="lesson-next-copy">
+            <small>Próxima prática</small>
+            <strong>Luz automática</strong>
+          </span>
+          <span class="lesson-next-arrow" aria-hidden="true">→</span>
+        </a>
       </header>
       <div class="lesson-layout">
         <div class="lesson-stages">
@@ -473,15 +759,23 @@ void loop() {
           <p><a href="#codigo">Como ler um programa em C++</a></p>
         </div>
       </div>
-      <div class="actions next-link"><a class='button primary' href='#pratica-luz'>Próxima: Luz automática →</a></div>
     </section>
 
     <section id="pratica-luz" data-view="praticas" aria-labelledby="title-luz">
       <a class="back-link" href="#atividades">← Práticas por nível</a>
-      <header class="view-head">
-        <p class="eyebrow">Avançado · 04</p>
-        <h2 id="title-luz">Luz automática</h2>
-        <p>Leia o ambiente e mantenha o LED estável mesmo perto do ponto de acionamento.</p>
+      <header class="view-head lesson-head">
+        <div>
+          <p class="eyebrow">Avançado · 04</p>
+          <h2 id="title-luz">Luz automática</h2>
+          <p>Leia o ambiente e mantenha o LED estável mesmo perto do ponto de acionamento.</p>
+        </div>
+        <a class="button primary lesson-next" href="#kit">
+          <span class="lesson-next-copy">
+            <small>Continuar estudando</small>
+            <strong>Kit e links</strong>
+          </span>
+          <span class="lesson-next-arrow" aria-hidden="true">→</span>
+        </a>
       </header>
       <div class="lesson-layout">
         <div class="lesson-stages">
@@ -534,124 +828,12 @@ void loop() {
           <p><a href="#codigo">Como ler um programa em C++</a></p>
         </div>
       </div>
-      <div class="actions next-link"><a class='button primary' href='#kit'>Continuar estudando →</a></div>
-    </section>
-
-    <section id="simulador-pwm" data-view="pwm" aria-labelledby="pwm-title">
-      <header class="view-head">
-        <h2 id="pwm-title">Simulador PWM</h2>
-        <p>Relacione a leitura do potenciômetro com a onda PWM e observe o efeito sobre o LED e o motor virtuais.</p>
-      </header>
-      <div class="pwm-simulator-card">
-        <div class="sim-header">
-          <div>
-
-            <p>Arraste o controle ou escolha uma posição do potenciômetro.</p>
-          </div>
-          <div class="sim-presets">
-            <button class="preset-btn" data-adc="0">0% (0)</button>
-            <button class="preset-btn" data-adc="256">25% (256)</button>
-            <button class="preset-btn" data-adc="512">50% (512)</button>
-            <button class="preset-btn" data-adc="768">75% (768)</button>
-            <button class="preset-btn" data-adc="1023">100% (1023)</button>
-          </div>
-        </div>
-
-        <div class="sim-controls-row">
-          <label for="pot-slider" class="slider-label">
-            <span>Potenciômetro em <code>A0</code></span>
-            <strong id="sim-adc-badge" class="mono-val">0 / 1023</strong>
-          </label>
-          <input type="range" id="pot-slider" min="0" max="1023" value="0" class="pot-range">
-        </div>
-
-        <!-- Métricas calculadas em tempo real -->
-        <div class="sim-metrics-grid">
-          <div class="metric-box">
-            <span class="metric-label">Leitura A0 (10 bits)</span>
-            <strong class="metric-value mono-val" id="sim-adc-val">0</strong>
-            <span class="metric-sub">Escala: 0 a 1023</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Saída PWM (8 bits)</span>
-            <strong class="metric-value mono-val highlight-teal" id="sim-pwm-val">0</strong>
-            <span class="metric-sub">Escala: 0 a 255</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Tensão Média Estimada</span>
-            <strong class="metric-value mono-val highlight-amber" id="sim-volt-val">0.00 V</strong>
-            <span class="metric-sub">0.00V a 5.00V</span>
-          </div>
-          <div class="metric-box">
-            <span class="metric-label">Duty Cycle (Ciclo Ativo)</span>
-            <strong class="metric-value mono-val highlight-green" id="sim-duty-val">0%</strong>
-            <span class="metric-sub">Tempo em HIGH (5V)</span>
-          </div>
-        </div>
-
-        <!-- Expressão Código Ao Vivo -->
-        <div class="live-code-strip">
-          <code>int v = <span id="code-v">0</span>; &nbsp;// analogRead(A0)</code>
-          <code>int pwm = map(<span id="code-v2">0</span>, 0, 1023, 0, 255); &nbsp;// Resultado: <strong id="code-pwm">0</strong></code>
-          <code>analogWrite(9, <span id="code-pwm2">0</span>);</code>
-        </div>
-
-        <!-- Visualizadores: Onda PWM + LED Virtual + Motor DC SVG -->
-        <div class="sim-visuals-grid">
-          <!-- Onda Quadrada Duty Cycle -->
-          <div class="visual-box">
-            <h3>Forma de Onda PWM (490 Hz)</h3>
-            <svg viewBox="0 0 260 95" class="pwm-wave-svg" id="pwm-wave-svg" aria-label="Gráfico de onda quadrada PWM">
-              <line x1="15" y1="20" x2="245" y2="20" stroke="#334155" stroke-dasharray="3 3"/>
-              <line x1="15" y1="75" x2="245" y2="75" stroke="#334155" stroke-dasharray="3 3"/>
-              <text x="4" y="24" fill="#94A3B8" font-size="9" font-family="monospace">5V</text>
-              <text x="4" y="78" fill="#94A3B8" font-size="9" font-family="monospace">0V</text>
-              <path id="pwm-wave-path" d="M 25 75 L 245 75" fill="none" stroke="#10B981" stroke-width="3"/>
-            </svg>
-            <p class="visual-caption" id="wave-caption">0% em 5V (HIGH) / 100% em 0V (LOW)</p>
-          </div>
-
-          <!-- LED Virtual -->
-          <div class="visual-box">
-            <h3>Brilho do LED Virtual (Pino ~9)</h3>
-            <div class="virtual-led-stage">
-              <div class="led-glow-aura" id="led-glow-aura"></div>
-              <svg width="70" height="90" viewBox="0 0 70 90">
-                <path id="virtual-led-bulb" d="M20 45 C20 20, 50 20, 50 45 L50 62 L20 62 Z" fill="#EF4444"/>
-                <rect x="17" y="60" width="36" height="6" rx="2" fill="#B91C1C"/>
-                <line x1="27" y1="66" x2="27" y2="88" stroke="#94A3B8" stroke-width="3"/>
-                <line x1="43" y1="66" x2="43" y2="82" stroke="#94A3B8" stroke-width="3"/>
-              </svg>
-            </div>
-            <p class="visual-caption" id="led-status-text">LED apagado (PWM 0)</p>
-          </div>
-
-          <!-- Motor DC Virtual com Hélice SVG -->
-          <div class="visual-box">
-            <h3>Rotação do Motor DC (Pino ~10)</h3>
-            <div class="virtual-motor-stage">
-              <svg width="92" height="92" viewBox="0 0 100 100" id="motor-propeller-svg">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
-                <g id="propeller-rotor" style="transform-origin: 50px 50px;">
-                  <ellipse cx="50" cy="22" rx="9" ry="22" fill="#00979D" opacity="0.9"/>
-                  <ellipse cx="50" cy="78" rx="9" ry="22" fill="#00979D" opacity="0.9"/>
-                  <ellipse cx="22" cy="50" rx="22" ry="9" fill="#38BDF8" opacity="0.9"/>
-                  <ellipse cx="78" cy="50" rx="22" ry="9" fill="#38BDF8" opacity="0.9"/>
-                  <circle cx="50" cy="50" r="10" fill="#E2E8F0" stroke="#0F172A" stroke-width="3"/>
-                </g>
-              </svg>
-            </div>
-            <p class="visual-caption" id="motor-status-text">Motor parado (0 RPM)</p>
-          </div>
-        </div>
-      </div>
-      <p class="inline-note">A tensão média e o giro são aproximações do simulador. Um motor físico precisa de um driver e uma alimentação dimensionados para ele. <a href="#pratica-dimmer">Testar o brilho com um LED →</a></p>
     </section>
 
     <section id="kit" data-view="kit" aria-labelledby="kit-title">
       <header class="view-head">
         <h2 id="kit-title">Kit físico e links de apoio</h2>
-        <p>Comece no simulador. Se decidir montar em casa, compre as peças pelas práticas que quer fazer.</p>
+        <p>Comece no Tinkercad. Se decidir montar em casa, deixe a imaginação tomar conta.</p>
       </header>
       <div class="reading-grid">
         <div class="prose">
@@ -684,11 +866,21 @@ void loop() {
     </section>
   </main>
 
+  <footer class="site-footer">
+    <p><strong>PAC 2 - Turma A - Engenharia de Software</strong></p>
+    <p>Católica de Santa Catarina</p>
+  </footer>
+
   <dialog id="component-sheet" aria-labelledby="sheet-title">
     <div class="sheet-inner">
       <header class="sheet-header">
         <h2 id="sheet-title"></h2>
         <form method="dialog"><button class="button secondary" autofocus>Fechar</button></form>
+        <div class="sheet-tabs" role="tablist" aria-label="Informações da peça">
+          <button type="button" id="sheet-tab-visao" role="tab" data-sheet-tab="visao" aria-selected="true">Visão geral</button>
+          <button type="button" id="sheet-tab-ligacao" role="tab" data-sheet-tab="ligacao" aria-selected="false" tabindex="-1">Como usar</button>
+          <button type="button" id="sheet-tab-cuidados" role="tab" data-sheet-tab="cuidados" aria-selected="false" tabindex="-1">Cuidados</button>
+        </div>
       </header>
       <div id="sheet-content"></div>
     </div>
